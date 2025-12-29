@@ -290,10 +290,12 @@ function bootstrapLandmarkNames() {
     initialiseLandmarkNames();
 }
 
+// We are not using \s because it matches non-breaking space too
+var wmepn_whiteSpaceRegex = /^[ \t\r\n\f]$/;
 function wmepn_wordWrap(str, maxWidth) {
     function testWhite(x) {
-        var white = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
-        return white.test(x.charAt(0));
+        // Bolt: Optimized to use pre-compiled regex to avoid creating new RegExp object in loop
+        return wmepn_whiteSpaceRegex.test(x.charAt(0));
     }
 
     var newLineStr = "\n";
