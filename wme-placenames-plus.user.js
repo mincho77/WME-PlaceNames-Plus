@@ -292,8 +292,9 @@ function bootstrapLandmarkNames() {
 
 function wmepn_wordWrap(str, maxWidth) {
     function testWhite(x) {
-        var white = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
-        return white.test(x.charAt(0));
+        // We are not using \s because it matches non-breaking space too
+        var white = " \t\r\n\f";
+        return white.indexOf(x.charAt(0)) !== -1;
     }
 
     var newLineStr = "\n";
