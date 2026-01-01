@@ -290,10 +290,11 @@ function bootstrapLandmarkNames() {
     initialiseLandmarkNames();
 }
 
+var wmepn_whiteSpaceRegex = /^[ \t\r\n\f]$/; // We are not using \s because it matches non-breaking space too
+
 function wmepn_wordWrap(str, maxWidth) {
     function testWhite(x) {
-        var white = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
-        return white.test(x.charAt(0));
+        return wmepn_whiteSpaceRegex.test(x.charAt(0));
     }
 
     var newLineStr = "\n";
