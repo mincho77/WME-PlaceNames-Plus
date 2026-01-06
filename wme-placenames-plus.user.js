@@ -25,6 +25,8 @@ var wmepn_NameLayer;
 var wmepn_uniqueLayerName = "__PlaceNamesPlusLayer";
 var wmepn_scriptName = "Place Names +";
 
+var wmepn_reWhitespace = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
+
 var wmepn_translations = {
     "en":
     {
@@ -292,8 +294,7 @@ function bootstrapLandmarkNames() {
 
 function wmepn_wordWrap(str, maxWidth) {
     function testWhite(x) {
-        var white = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
-        return white.test(x.charAt(0));
+        return wmepn_reWhitespace.test(x.charAt(0));
     }
 
     var newLineStr = "\n";
