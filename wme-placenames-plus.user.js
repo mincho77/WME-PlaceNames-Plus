@@ -24,6 +24,7 @@
 var wmepn_NameLayer;
 var wmepn_uniqueLayerName = "__PlaceNamesPlusLayer";
 var wmepn_scriptName = "Place Names +";
+var wmepn_whiteSpaceRegex = /^[ \t\r\n\f]$/; // We are not using \s because it matches non-breaking space too
 
 var wmepn_translations = {
     "en":
@@ -292,8 +293,7 @@ function bootstrapLandmarkNames() {
 
 function wmepn_wordWrap(str, maxWidth) {
     function testWhite(x) {
-        var white = new RegExp(/^[ \t\r\n\f]$/); // We are not using \s because it matches non-breaking space too
-        return white.test(x.charAt(0));
+        return wmepn_whiteSpaceRegex.test(x.charAt(0));
     }
 
     var newLineStr = "\n";
@@ -434,6 +434,7 @@ function wmepn_showLandmarkNames() {
             return nameFilterRegEx.test(name);
     };
 
+    var zoomLevel = wmepn_getId('_zoomLevel').value;
     var drawnNames = 0;
     var drawnHNs = 0;
 
@@ -455,7 +456,7 @@ function wmepn_showLandmarkNames() {
       var haveNoAddress = !hasHN || !hasStreet;
 
         if (showNames && (showAreas || showPoints || showResidentials) && (limitNames == 0 || drawnNames < limitNames) &&
-            (map.zoom >= wmepn_getId('_zoomLevel').value)) {
+            (map.zoom >= zoomLevel)) {
 
             var wrappedText = wmepn_wordWrap(trimmedName, 30);
             var addressText = "";
@@ -612,13 +613,13 @@ function wmepn_showLandmarkNames() {
             }
             // highlight places which have no address
             else if (hiliteNoAddress && !isNature && haveNoAddress &&
-                (W.map.zoom >= wmepn_getId('_zoomLevel').value)) {
+                (W.map.zoom >= zoomLevel)) {
                 poly.setAttribute("stroke", "#0f0");
                 poly.setAttribute("stroke-dasharray", "4 7");
                 colored = true;
             }
             // highlight places which have different name and HN
-            else if (hiliteDifHN && (colored == false) && (map.zoom >= wmepn_getId('_zoomLevel').value) && hasHN && !haveNoName &&
+            else if (hiliteDifHN && (colored == false) && (map.zoom >= zoomLevel) && hasHN && !haveNoName &&
                 ((venue.attributes.categories[0] === "OTHER") || (venue.attributes.categories[0] === "PROFESSIONAL_AND_PUBLIC")) &&
                 (!(houseNumber == venue.attributes.name.trim() || houseNumber == venue.attributes.name.trim().split(',')[0]))) {
                 poly.setAttribute("stroke", "#f00");
@@ -645,7 +646,7 @@ function wmepn_showLandmarkNames() {
       var haveNoName = noTrName;
 
         if (showComments && (limitNames == 0 || drawnNames < limitNames) &&
-            (map.zoom >= wmepn_getId('_zoomLevel').value)) {
+            (map.zoom >= zoomLevel)) {
             var wrappedText = wmepn_wordWrap(trimmedName, 30);
             var commentBody = "";
             var words = 1;
