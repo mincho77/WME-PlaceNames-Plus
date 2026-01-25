@@ -1,0 +1,3 @@
+## 2024-05-23 - RegExp Instantiation in Loops & String Concatenation
+**Learning:** Instantiating `RegExp` objects inside hot loops (like character iteration) causes significant performance degradation due to object creation overhead. Additionally, in this specific environment, using `+` for string concatenation is faster than `Array.join('')`.
+**Action:** Always hoist static `RegExp` objects to the module or global scope. Prefer direct string concatenation over `Array.join('')` for simple string building unless there are specific reasons not to (e.g., massive number of parts where V8 optimization might fail, though usually `+` is optimized).
