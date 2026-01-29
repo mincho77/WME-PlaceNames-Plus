@@ -1,0 +1,3 @@
+## 2024-05-23 - Regex Instantiation in Loops and String Concatenation
+**Learning:** Instantiating `new RegExp` inside a hot loop (like character-by-character processing) is a major performance bottleneck. Hoisting it to a global/outer scope reduced execution time significantly. Additionally, in this JS environment (UserScript/Browser), using direct string concatenation (`+=`) proved faster than `Array.join('')` for building small strings.
+**Action:** Always hoist static RegExps out of functions and loops. Prefer `+=` for simple string building unless dealing with massive strings where ropes/buffers might be needed (though modern engines optimize `+=` well).
